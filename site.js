@@ -1,0 +1,241 @@
+"use strict";
+
+function initMenu() {
+  const header = document.querySelector(".site-header");
+  const toggle = header.querySelector(".nav-toggle");
+  const menu = document.getElementById(toggle.getAttribute("aria-controls"));
+
+  function setOpen(open) {
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.dataset.open = String(open);
+  }
+
+  toggle.addEventListener("click", () => setOpen(menu.dataset.open !== "true"));
+  header.addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && menu.dataset.open === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+}
+
+function initialMotionPaused() {
+  try {
+    const stored = window.localStorage.getItem("u-motion");
+    if (stored) return stored === "paused";
+  } catch {
+    // Storage can be unavailable even when media playback is supported.
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+    Boolean(navigator.connection?.saveData);
+}
+
+function initHero(syncPlayback) {
+  const wide = document.querySelector(".hv-wide");
+  const tall = document.querySelector(".hv-tall");
+  if (!wide || !tall) return;
+
+  const portrait = window.matchMedia("(max-width:760px), (max-width:1100px) and (orientation:portrait)");
+  function selectHero() {
+    const active = portrait.matches ? tall : wide;
+    const inactive = portrait.matches ? wide : tall;
+    inactive.pause();
+    inactive.preload = "none";
+    if (inactive.hasAttribute("src")) {
+      inactive.removeAttribute("src");
+      inactive.load();
+    }
+    active.preload = "metadata";
+    if (active.getAttribute("src") !== active.dataset.src) {
+      active.src = active.dataset.src;
+      active.load();
+    }
+    syncPlayback();
+  }
+  selectHero();
+  portrait.addEventListener("change", selectHero);
+}
+
+function initMotion() {
+  const videos = document.querySelectorAll("video[data-ambient]");
+  if (!videos.length) return;
+  const controls = document.querySelectorAll(".u-mbtn");
+  const inView = new Set();
+  let paused = initialMotionPaused();
+
+  function updateControls() {
+    for (const button of controls) {
+      button.dataset.state = paused ? "paused" : "playing";
+      button.querySelector("span").textContent = paused ? "Play motion" : "Pause motion";
+    }
+  }
+
+  function syncPlayback() {
+    for (const video of videos) {
+      const selected = !video.dataset.src || video.hasAttribute("src");
+      if (paused || document.hidden || !selected || !inView.has(video)) {
+        if (!video.paused) video.pause();
+      } else if (video.paused && !(video.dataset.once && video.ended)) {
+        video.play()?.catch((error) => {
+          if (error.name === "NotAllowedError" && !paused) {
+            paused = true;
+            updateControls();
+            syncPlayback();
+          }
+        });
+      }
+    }
+  }
+
+  for (const video of videos) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    if (paused && video.dataset.still) video.poster = video.dataset.still;
+  }
+  updateControls();
+  initHero(syncPlayback);
+  for (const button of controls) {
+    button.addEventListener("click", () => {
+      paused = !paused;
+      try {
+        window.localStorage.setItem("u-motion", paused ? "paused" : "playing");
+      } catch {
+        // The choice still applies to the current page.
+      }
+      updateControls();
+      syncPlayback();
+    });
+  }
+  document.addEventListener("visibilitychange", syncPlayback);
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      syncPlayback();
+    }, { threshold: 0.2 });
+    for (const video of videos) observer.observe(video);
+  } else {
+    for (const video of videos) inView.add(video);
+    syncPlayback();
+  }
+}
+
+// 問い合わせの受け口(Google Apps Script のウェブアプリ)。空のあいだは、メールアプリを開く案内に戻る。
+const INQUIRY_URL = "https://script.google.com/macros/s/AKfycbx1OO21uowBHmX106NkTTBxvZcgGTvUgO0mL_u0ayfUDgKQ7oX-wjpyTKqIXSVF_SpV/exec";
+const SENT_AT = Date.now();
+
+function initContact() {
+  const form = document.querySelector(".contact-form");
+  if (!form) return;
+  const summary = document.getElementById("contact-summary");
+  const thanks = document.getElementById("contact-thanks");
+  const button = form.querySelector('[type="submit"]');
+  const buttonLabel = button.innerHTML;
+
+  const mailtoFor = (read) => {
+    const subject = `お問い合わせ（${read("type")}）`;
+    const body = [
+      `お名前：${read("name")}`,
+      `会社名：${read("company")}`,
+      `役職：${read("title")}`,
+      `メールアドレス：${read("email")}`,
+      `ご相談の種類：${read("type")}`,
+      "",
+      "ご相談内容：",
+      read("message"),
+    ].join("\n").replace(/\r\n|\r|\n/g, "\r\n");
+    return `mailto:info@uncommon-tokyo.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const showFallback = (read) => {
+    summary.textContent = "";
+    summary.append("送信できませんでした。お手数ですが、");
+    const link = document.createElement("a");
+    link.href = mailtoFor(read);
+    link.textContent = "こちらからメールで";
+    summary.append(link, "お送りください(info@uncommon-tokyo.com)。入力した内容は、メールの本文に入ります。");
+    summary.dataset.show = "true";
+    summary.focus();
+  };
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const values = new FormData(form);
+    const read = (name) => String(values.get(name) ?? "").trim();
+    const errors = {};
+    if (!read("name")) errors.name = "お名前を入力してください";
+    if (!read("company")) errors.company = "会社名を入力してください";
+    if (!read("email")) errors.email = "メールアドレスを入力してください";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(read("email"))) {
+      errors.email = "メールアドレスの形式をご確認ください";
+    }
+    if (!read("type")) errors.type = "ご相談の種類を選択してください";
+
+    for (const field of form.querySelectorAll("[aria-invalid]")) {
+      const message = errors[field.name] ?? "";
+      const error = document.getElementById(field.getAttribute("aria-describedby"));
+      field.setAttribute("aria-invalid", String(Boolean(message)));
+      error.dataset.show = String(Boolean(message));
+      error.textContent = message;
+    }
+    const count = Object.keys(errors).length;
+    summary.dataset.show = String(count > 0);
+    summary.textContent = count ? `入力内容をご確認ください(${count}件)` : "";
+    if (count) {
+      summary.focus();
+      return;
+    }
+
+    if (!INQUIRY_URL) {                       // 受け口が無いとき(つなぐ前):メールアプリを開く
+      window.location.href = mailtoFor(read);
+      return;
+    }
+    button.disabled = true;
+    button.textContent = "送信中…";
+    const payload = {
+      name: read("name"), company: read("company"), title: read("title"), email: read("email"),
+      type: read("type"), message: read("message"),
+      website: String(values.get("website") ?? ""), t: Date.now() - SENT_AT,
+    };
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 15000);
+    let ok = false;
+    try {
+      const response = await fetch(INQUIRY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload),
+        signal: controller.signal,
+      });
+      const result = await response.json();
+      ok = result && result.ok === true;
+    } catch (error) {
+      ok = false;
+    } finally {
+      clearTimeout(timer);
+    }
+    if (ok) {
+      form.dataset.show = "false";
+      const note = document.getElementById("contact-note");
+      if (note) note.dataset.show = "false";
+      thanks.dataset.show = "true";
+      thanks.focus();
+    } else {
+      button.disabled = false;
+      button.innerHTML = buttonLabel;
+      showFallback(read);
+    }
+  });
+  form.noValidate = true;
+  button.disabled = false;
+}
+
+initMenu();
+initContact();
+initMotion();
