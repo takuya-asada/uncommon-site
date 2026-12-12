@@ -85,3 +85,10 @@ html{scroll-padding-top:88px}
 @media(min-width:1001px){
  #about-top{padding-block:clamp(48px,6vw,88px)!important}
 }
+#experience .metrics{margin-top:auto;grid-template-columns:1fr;gap:3px}
+#experience .metrics>div{display:flex;gap:14px}
+#experience .metrics dt{color:#655850}
+#experience .metrics dd{color:#30241e}
+#experience .case-question{font:500 18px/1.65 var(--serif);margin:4px 0;color:#3b5752}
+#experience article>p:last-of-type{margin-bottom:14px!important}
+#experience article:target{scroll-margin-top:15px}

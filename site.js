@@ -239,3 +239,79 @@ function initContact() {
 initMenu();
 initContact();
 initMotion();
+
+// A loose strand becomes part of the weave as the visitor explores each practice.
+function initWeave() {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const practices = document.querySelectorAll(".practices details");
+  for (const svg of document.querySelectorAll("[data-weave]")) {
+    const formed = svg.dataset.weave === "formation";
+    const strands = Array.from({ length: 40 }, (_, i) => {
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      line.setAttribute("fill", "none");
+      line.setAttribute("stroke", i === 19 ? (formed ? "#e8bf90" : "#9d5924") : "currentColor");
+      line.setAttribute("stroke-width", i === 19 ? 1.95 : 0.75);
+      line.setAttribute("opacity", i === 19 ? 1 : 0.7);
+      svg.appendChild(line);
+      return line;
+    });
+    let state = 0, frame;
+    function draw(value) {
+      state = value;
+      strands.forEach((line, i) => {
+        const t = i / 39, y = 27 + 120 * t;
+        const d = 90 * Math.sin(3.14 * t), loose = i === 19 ? 76 : 0;
+        const a = 100 + value * 42;
+        const points = formed
+          ? [0,y, 110,y, 128,190-y, 215,160-y, 310,138-y, 326,y, 440,y]
+          : [0,100 + 38*t, a,105 + 32*t, a-10, y-d-loose, a+80, y-d*.45-loose*.3, a+170,y+d+loose,375,54+38*t,440,53+38*t];
+        const [x0,y0,...curves] = points.map(n=>n.toFixed(1));
+        line.setAttribute("d", "M"+x0+" "+y0+" C"+curves.join(" "));
+      });
+    }
+    draw(0);
+    if (formed) continue;
+    function slide(target) {
+      cancelAnimationFrame(frame);
+      const start = performance.now(), from = state;
+      if (reduce.matches || target === state) return draw(target);
+      function tick(now) {
+        const progress = Math.max(0, Math.min(1, (now-start)/600));
+        draw(from + (target - from)*(1-(1-progress)**3));
+        if (progress < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    practices.forEach((panel, i) => {
+      panel.addEventListener("toggle", () => {
+        if (panel.open) slide([-.95, .1, 1][i]);
+        else if (![...practices].some(el => el.open)) slide(0);
+      });
+    });
+  }
+}
+function initLinks() {
+  const select = document.querySelector('.contact-form select[name="type"]');
+  if (select) select.addEventListener("change", () => {
+    if (select.value) {
+      select.setAttribute("aria-invalid", "false");
+      document.getElementById("error-type").dataset.show = "false";
+    }
+  });
+  if (select) for (const a of document.querySelectorAll("[data-topic]")) {
+    a.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      select.value = a.dataset.topic;
+      select.dispatchEvent(new Event("change", { bubbles:true }));
+    });
+  }
+  function openAnchor() {
+    const section = document.getElementById(location.hash.slice(1));
+    const details = section?.matches("details") ? section : section?.querySelector(".policy-text > details");
+    if (details) details.open = true;
+  }
+  addEventListener("hashchange", openAnchor);
+  openAnchor();
+}
+initLinks();
+initWeave();
