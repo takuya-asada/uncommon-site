@@ -315,3 +315,36 @@ function initLinks() {
 }
 initLinks();
 initWeave();
+
+// Direction A: type-only motion. Everything is fully visible without JS or with reduced motion.
+function initTypeMotion() {
+  const still = initialMotionPaused();
+  if (!still) document.documentElement.classList.add("motion-on");
+
+  const clock = document.querySelector("[data-clock]");
+  if (clock) {
+    const fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Tokyo", hour: "2-digit", minute: "2-digit", hour12: false });
+    const tick = () => { clock.textContent = fmt.format(new Date()) + " JST"; };
+    tick();
+    setInterval(tick, 20000);
+  }
+
+  const lenses = document.querySelectorAll("[data-lens]");
+  const practices = document.querySelectorAll(".practices details");
+  function markLens() {
+    let open = 0;
+    practices.forEach((d, i) => { if (d.open) open = i + 1; });
+    lenses.forEach(l => l.classList.toggle("on", !open || Number(l.dataset.lens) === open));
+  }
+  practices.forEach(d => d.addEventListener("toggle", markLens));
+  markLens();
+
+  const watch = [...document.querySelectorAll(".premises li, .follows-band")];
+  const reveal = el => el.classList.add(el.matches("li") ? "struck" : "seen");
+  if (still || !("IntersectionObserver" in window)) { watch.forEach(reveal); return; }
+  const io = new IntersectionObserver(entries => {
+    for (const e of entries) if (e.isIntersecting) { reveal(e.target); io.unobserve(e.target); }
+  }, { threshold: 0.6 });
+  watch.forEach(el => io.observe(el));
+}
+initTypeMotion();
