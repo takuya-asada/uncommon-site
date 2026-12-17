@@ -476,7 +476,8 @@ html:root{
     .fiber-film figcaption{bottom:4px}
   }
   /* Keep the whole shot and the playback controls visible on short landscape screens. */
-  @media(min-width:530px) and (max-width:1100px) and (max-height:530px) and (orientation:landscape){
+  @media(min-width:530px) and (max-width:760px) and (orientation:landscape),
+        (min-width:761px) and (max-width:1100px) and (max-height:530px){
     html:root{scroll-padding-top:52px}
     .nav-inner{height:52px}
     html:root #top{
