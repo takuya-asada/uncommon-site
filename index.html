@@ -44,8 +44,11 @@
 </script>
 <link rel="stylesheet" href="/style.css?v=1215c">
 <script defer src="/site.js?v=1215c"></script>
+<link rel="stylesheet" href="/reweave.css?v=261218">
+<script defer src="/reweave.js?v=261218"></script>
+<script defer src="/selvedge.js?v=261218"></script>
 </head>
-<body id="page">
+<body id="page" class="home">
 <div class="site-wrap" style="background: #F0EDE6; color: #2E241D; font-family: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif; font-size: 16px; line-height: 1.9; letter-spacing: 0.03em">
 
 <header class="site-header">
@@ -71,40 +74,58 @@
 </header>
 <main>
 
-
-
 <section id="top" aria-labelledby="hero-h" class="hero-a">
   <div class="bound hero-content">
-    <p class="kicker" lang="en">Strategy <b>·</b> AI <b>·</b> Brand</p>
-    <h1 id="hero-h">常識の<em>綻び<svg class="mark" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 11 C 38 6, 82 15, 122 10 S 178 6, 198 9"/></svg></em>から、<br>未来をつくる。</h1>
-    <p class="intro">UNCOMMONは、経営・事業戦略、AIによる業務の再設計、ブランドと顧客体験を、構想から実装まで担う東京のブティックファームです。</p>
+    
+    <h1 id="hero-h">常識の<em>綻び</em>から、<br>未来をつくる。</h1>
+    
+    <p class="intro lead-copy">経営・事業戦略、AIによる業務の再設計、<wbr><span class="unit">ブランドと顧客体験。</span><br class="break">東京を拠点に、<span class="unit">代表の浅田拓哉が</span><wbr><span class="hero-ending">構想から実装まで携わります。</span></p>
     <div class="paths"><a class="action" href="#experience">代表の実績を見る <span>↓</span></a><a class="line" href="#services">支援領域を見る <span>↓</span></a></div>
   </div>
-  <div class="bound film-legend"><span class="caption" lang="en">Tokyo <i class="clock" data-clock>&nbsp;</i></span></div>
+  
+  <figure class="fiber-film">
+    <div class="film-square">
+      <img class="film-still" src="/assets/linen-start.webp" alt="銅色の糸の撚りから視界が広がる。縦糸の一本が向きを変えて最初の横糸になり、深緑と生成りの糸が一枚の布に織り上がり、風に揺れる。" width="1380" height="1150" fetchpriority="high">
+      <video id="fiber-movie" aria-label="織り直す。銅色の縦糸が横を向き、一枚の布が生まれるまで" playsinline muted preload="none" width="1296" height="1080"></video>
+      <video id="fiber-breeze" aria-hidden="true" playsinline muted loop preload="none" width="1296" height="1080"></video>
+    </div>
+    <figcaption>
+      <button type="button" aria-controls="fiber-movie fiber-breeze" id="fiber-replay" hidden>
+        <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+          <path d="M3.6 9A6.5 6.5 0 1 1 5 14M3 4v5h5"/>
+        </svg>最初から
+      </button>
+      <button type="button" aria-controls="fiber-movie fiber-breeze" id="fiber-toggle" data-state="play">
+      <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+        <path class="pause-g" d="M7 3v14m6-14v14"/><path class="play-g" d="M5 3L16 10L5 17Z"/>
+      </svg><span>再生</span>
+    </button></figcaption>
+  </figure>
+  
 </section>
 
 <section id="services" aria-labelledby="svc-h" class="bound chapter pair">
-  <div><p class="kicker" lang="en">01　/　Services</p><h2 id="svc-h">支援領域</h2>
-  <p class="note">事業を動かす戦略と、現場の仕事、顧客の体験。ひとつの課題を、三つの視点から考えます。</p>
-  <figure class="lenses" aria-hidden="true"><p lang="en"><span data-lens="1">Strategy,</span><span data-lens="2">AI,</span><span data-lens="3">Brand.</span></p><figcaption class="caption">Fig. 02 <i>The structure</i></figcaption></figure></div>
+  <div><h2 id="svc-h">支援領域</h2><p class="remit"><span>店舗とECをめぐる、</span><span>三つの問い。</span></p>
+  
+  <div class="strand-field" aria-hidden="true" data-pick="0"><img class="strand-0" alt="" loading="lazy" width="1260" height="756" src="/assets/study-0.webp"><img class="strand-1" alt="" loading="lazy" width="1260" height="756" src="/assets/study-1.webp"><img class="strand-2" alt="" loading="lazy" width="1260" height="756" src="/assets/study-2.webp"><img class="strand-3" alt="" loading="lazy" width="1260" height="756" src="/assets/study-3.webp"></div></div>
   <div class="practices">
     <details id="practice-1" name="practice">
-      <summary><span class="practice-en" lang="en">Strategy</span><strong>経営・事業戦略</strong><span class="question">次の成長に、何を賭けるか。</span></summary>
-      <div class="detail"><p>たとえば、店舗とECのどちらに投資するか。顧客の購買行動とチャネルごとの採算を突き合わせ、投資の順番と検証方法を決めます。</p>
+      <summary><strong>経営・事業戦略</strong><span class="question">店舗とEC、どちらに先に投資するか。</span></summary>
+      <div class="detail"><p>顧客の購買行動とチャネルごとの採算を突き合わせ、投資の順番と検証方法を決めます。</p>
         <ul><li>成長戦略と事業ポートフォリオ</li><li>新規事業の構想と検証</li><li>投資の優先順位と実行計画</li></ul>
         <a class="line" href="#contact" data-topic="経営・事業戦略について">この領域について相談する <span>↓</span></a>
       </div>
     </details>
     <details id="practice-2" name="practice">
-      <summary><span class="practice-en" lang="en">AI Transformation</span><strong>AIによる業務の再設計</strong><span class="question">人が担うべき仕事を、もう一度考える。</span></summary>
-      <div class="detail"><p>たとえば、ECの商品登録。商品情報の整理から原稿の作成、公開前の確認までを分解し、AIに任せる工程と人が判断する基準を設計します。</p>
+      <summary><strong>AIによる業務の再設計</strong><span class="question">商品登録のどこまでをAIに任せるか。</span></summary>
+      <div class="detail"><p>商品情報の整理から原稿の作成、公開前の確認までを分解し、AIに任せる工程と人が判断する基準を設計します。</p>
         <ul><li>業務プロセスの再設計</li><li>AIエージェントの試作と導入</li><li>品質管理と現場への定着</li></ul>
         <a class="line" href="#contact" data-topic="AIによる業務の再設計について">この領域について相談する <span>↓</span></a>
       </div>
     </details>
     <details id="practice-3" name="practice">
-      <summary><span class="practice-en" lang="en">Brand &amp; Experience</span><strong>ブランド・顧客体験</strong><span class="question">選ばれる理由を、事業の仕組みにする。</span></summary>
-      <div class="detail"><p>たとえば、店舗で伝わっている商品の魅力を、ECでも伝えるには。接客の言葉や購入時の迷いから、商品の見せ方と選びやすい導線を設計します。</p>
+      <summary><strong>ブランド・顧客体験</strong><span class="question">店頭で伝わる商品の魅力を、ECでどう伝えるか。</span></summary>
+      <div class="detail"><p>接客の言葉や購入時の迷いから、商品の見せ方と選びやすい導線を設計します。</p>
         <ul><li>ブランド戦略とポジショニング</li><li>顧客体験の設計</li><li>EC・コマース戦略</li></ul>
         <a class="line" href="#contact" data-topic="ブランド・顧客体験について">この領域について相談する <span>↓</span></a>
       </div>
@@ -114,11 +135,12 @@
 
 <section id="experience" aria-labelledby="work-h">
   <div class="bound chapter">
-    <p class="kicker" lang="en">02　/　Selected work</p>
+    
     <div class="work-head"><h2 id="work-h">代表が手がけた仕事</h2><p>UNCOMMON設立前に、代表の浅田が携わったプロジェクトです。</p></div>
     <div class="cases">
     <article>
       <a class="case" href="/about/#case-retail">
+        <span class="work-question">部門ごとの取り組みを、<span class="question-end">どう全社の戦略につなげるか。</span></span>
         <span class="case-meta">小売<span aria-hidden="true">↗</span></span>
         <h3>全社DX戦略の策定と推進</h3>
         <p>経営陣とともに部門を横断するデジタル戦略を描き、実行を継続的に支援。</p>
@@ -127,6 +149,7 @@
     </article>
     <article>
       <a class="case" href="/about/#case-ai">
+        <span class="work-question">AIが商品選びを手伝うとき、<span class="question-end">企業は顧客とどこで出会えるか。</span></span>
         <span class="case-meta">消費財・小売<span aria-hidden="true">↗</span></span>
         <h3>生成AI時代の顧客接点の設計</h3>
         <p>AIが商品の選択に関わる時代を見据え、企業と顧客の接点や運用の仕組みを設計。</p>
@@ -135,6 +158,7 @@
     </article>
     <article>
       <a class="case" href="/about/#case-brand">
+        <span class="work-question">新しい金融サービスの価値を、<span class="question-end">どんな言葉と体験で届けるか。</span></span>
         <span class="case-meta">金融<span aria-hidden="true">↗</span></span>
         <h3><span>新規デジタルサービスの</span><span>ブランド開発</span></h3>
         <p>戦略とクリエイティブの混成チームを率い、ブランド設計からローンチまでを推進。</p>
@@ -148,8 +172,8 @@
 
 <section class="chapter bound portrait" id="founder" aria-labelledby="founder-h">
   <img src="/assets/62f0d7bb5b48a2865fd00262336f7536.jpg" alt="代表取締役 浅田拓哉" width="960" height="1200" loading="lazy">
-  <div class="identity"><p class="kicker" lang="en">03　/　Founder</p><h2 id="founder-h">浅田 拓哉</h2><p class="name-en" lang="en">Takuya Asada</p></div>
-  <div class="history">
+  <div class="identity"><p class="position">代表取締役</p><h2 id="founder-h">浅田 拓哉</h2><p class="name-en" lang="en">Takuya Asada</p></div>
+  <div class="history"><blockquote class="founder-quote">「旅先には、少しでも早く着きたい。<br>けれど、海辺のカフェで過ごす午後は、<wbr>ゆっくり流れてほしい。」</blockquote>
     <h3>テクノロジーから、経営戦略へ。<br>経営戦略から、クリエイティブへ。</h3>
     <p>日本IBMで金融の基幹システムを支え、アクセンチュアで企業のデジタル戦略を策定。Droga5では、戦略とクリエイティブの混成チームを率いてブランドと顧客体験を設計してきました。</p>
     <p>UNCOMMONでは、すべての案件に代表が最初の対話から実行まで関わります。</p>
@@ -158,7 +182,7 @@
 </section>
 
 <section id="approach" aria-labelledby="appr-h" class="bound pair chapter">
-  <div><p class="kicker" lang="en">04　/　Approach</p><h2 id="appr-h">仕事の進め方</h2>
+  <div><h2 id="appr-h">仕事の進め方</h2>
     <p class="note">代表が経営陣や現場と対話を重ね、調査・分析・試作にはAIを活用します。</p>
     <a class="line" href="/about/#security">情報セキュリティ方針 <span>→</span></a></div>
   <ol class="steps">
@@ -171,10 +195,11 @@
 
 <section id="philosophy" aria-labelledby="phil-h">
   <div class="bound chapter">
-    <p class="kicker" lang="en">05　/　Philosophy</p>
+    
     <h2 id="phil-h" lang="en">Nothing Is <i>Given.</i></h2>
     <div class="pair">
-      <figure class="premises" aria-hidden="true"><ul><li><span class="pr">この仕事には<wbr>人手が要る</span></li><li><span class="pr">お客さまは<wbr>店頭でしか<wbr>選べない</span></li></ul><figcaption class="caption">Fig. 03 <i>The formation</i></figcaption></figure>
+      <figure class="philosophy-weft"><img loading="lazy" width="1536" height="1024" alt="布の綻びから浮き上がる銅色の一本" src="/assets/copper-edge.webp"><canvas hidden aria-hidden="true" width="1536" height="1024"></canvas></figure>
+      
       <div><h3><span>与えられた前提を、</span><span>前提のまま受け取らない。</span></h3>
       <p>「この仕事には人手が要る」「お客さまは店頭でしか選べない」。かつては正しかった前提も、技術や暮らしの変化とともに綻びはじめます。</p>
       <p>その小さな綻びから、事業の次の可能性を見つける。UNCOMMONという名前に込めた、私たちの姿勢です。</p>
@@ -184,7 +209,7 @@
 </section>
 
 <section class="bound chapter pair" id="engagement" aria-labelledby="engage-h">
-  <div><p class="kicker" lang="en">06　/　Engagement</p><h2 id="engage-h">関わり方</h2></div>
+  <div><h2 id="engage-h">関わり方</h2></div>
   <div class="engagement"><table aria-labelledby="engage-h"><thead><tr><th scope="col">形態</th><th scope="col">期間の目安</th><th scope="col">進め方</th></tr></thead><tbody>
 <tr><th scope="row">短期診断</th><td data-label="期間の目安">単発・短期</td><td data-label="進め方">重点テーマの現状と論点を整理し、次に何を検討すべきかを明確にします。</td></tr>
 <tr><th scope="row">プロジェクト</th><td data-label="期間の目安">案件ごとにご相談</td><td data-label="進め方">支援範囲・役割・稼働を先に合意し、準委任で戦略の策定や実行推進を支援します。</td></tr>
@@ -193,19 +218,15 @@
 </section>
 
 <figure class="follows" style="margin: 0">
-<div class="follows-band"><p lang="en" aria-label="Find the opening. Shape what follows."><span>Find the opening.</span><span>Shape what follows.</span></p></div>
-<figcaption style="max-width: 1320px; margin: 0 auto; padding: 0 clamp(20px, 6vw, 96px)"><div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; padding-top: 10px">
-<p lang="en" style="margin: 0; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 0.22em; color: #4A3F37">FIG. 04 — <span style="font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 15px; letter-spacing: 0.02em; text-transform: none">What follows</span></p>
-</div></figcaption>
+<div class="follows-band"><div class="final-word"><p>テクノロジーの可能性を、<wbr>どこまでも追求する。<br>同時に、理屈を超えて心を動かすものを、<wbr>丁寧につくる。</p><p>UNCOMMONは、<br>その両側から未来をつくる会社。</p><a href="/about/#message" class="line">代表メッセージを読む</a></div></div>
+
 </figure>
 </div>
-
-
 
 <section id="contact" aria-labelledby="ct-h">
 <div style="max-width: 1320px; margin: 0 auto; padding: clamp(72px, 9vw, 152px) clamp(20px, 6vw, 96px) clamp(96px, 12vw, 200px); display: flex; flex-wrap: wrap; gap: 56px 80px">
 <div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
-<p lang="en" style="margin: 0; font-family: 'Jost', sans-serif; font-size: 13px; letter-spacing: 0.28em; color: #4A3F37">07　/　CONTACT</p>
+
 <h2 id="ct-h" class="jp-head" style="margin: 0; font-family: 'Shippori Mincho', serif; font-weight: 500; font-size: clamp(1.625rem, 1.2rem + 2vw, 3rem); line-height: 1.5; letter-spacing: 0.06em"><span class="ph">まずは、</span><span class="ph">30分の対話から。</span></h2>
 <p style="margin: 0; max-width: 30em; color: #4A3F37">ご準備いただくものはありません。課題がまだ言葉になっていない段階でも、お気軽にご連絡ください。送信後、面談の日程候補をお送りします。</p>
 <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: #4A3F37">
@@ -273,7 +294,7 @@
 <a href="/about/#security" class="u-flink" style="color: #E7E2D9; text-decoration: none">情報セキュリティ方針</a>
 </nav>
 </div>
-<div class="footer-end" style="width:100%"><p lang="en">© UNCOMMON INC. — TOKYO, JAPAN</p><a class="back-top" href="#page">ページ上部へ ↑</a></div>
+<div class="footer-end" style="width:100%"><p lang="en">© UNCOMMON INC. — TOKYO, JAPAN</p><a class="back-top" href="#page">ページ上部へ</a></div>
 </div>
 </footer>
 
