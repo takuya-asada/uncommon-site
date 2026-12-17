@@ -170,12 +170,14 @@
   });
   reduced.addEventListener('change',()=>start(false));
   document.addEventListener('visibilitychange',sync);
+  // On short screens wait for the subject to come into view before the
+  // first pullback. Once playing, keep the scroll response to the edge.
+  const startRatio=.55, continueRatio=.10;
   new IntersectionObserver(([entry])=>{
-    visible=entry.isIntersecting && entry.intersectionRatio>=.10;
+    const threshold=manual || film.dataset.shot ? continueRatio : startRatio;
+    visible=entry.isIntersecting && entry.intersectionRatio>=threshold;
     sync();
-  },{threshold:[0,.10]}).observe(film);
-  const bounds=film.getBoundingClientRect();
-  visible=bounds.height>0 && bounds.top<innerHeight-bounds.height*.1 && bounds.bottom>bounds.height*.1;
+  },{threshold:[0,continueRatio,startRatio]}).observe(film);
   start(false);
   const strands=document.querySelector('.strand-field');
   const services=Array.from(document.querySelectorAll('.practices details'));
