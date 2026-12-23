@@ -1,0 +1,93 @@
+/* 控えめな動き（2026-12-24）
+   html に .lively が付いたときだけ効く。JavaScript が無いとき、動きを減らす設定のときは、
+   このファイルが無いのと同じ表示になる。付けるのは motion.js。 */
+
+/* 1. 本文が、読む順に静かに現れる */
+.lively .rise{opacity:0;transform:translate3d(0,20px,0)}
+.lively .rise.in{
+  opacity:1;transform:none;
+  transition:opacity .9s cubic-bezier(.25,.6,.3,1) var(--wait,0s),transform 1s cubic-bezier(.16,.8,.24,1) var(--wait,0s)
+}
+
+/* 2. Nothing Is Given. を、左から書くように見せる */
+.lively .write{
+  display:inline-block;max-width:100%;
+  /* 行の高さより下に出る g の尾を切らないための余白。外側で同じだけ戻すので位置は変わらない */
+  padding:.24em .08em;margin:-.24em -.08em
+}
+.lively .write:not(.done){
+  -webkit-mask:linear-gradient(90deg,#000 0 43%,transparent 57%) 100% 0/240% 100% no-repeat;
+  mask:linear-gradient(90deg,#000 0 43%,transparent 57%) 100% 0/240% 100% no-repeat
+}
+.lively .write.on:not(.done){
+  -webkit-mask-position:0 0;mask-position:0 0;
+  transition:-webkit-mask-position 2s cubic-bezier(.45,.05,.3,1),mask-position 2s cubic-bezier(.45,.05,.3,1)
+}
+
+/* 3. 代表の実績。カーソルを乗せた行が、面ごと少し浮く */
+.lively .case{position:relative;isolation:isolate;-webkit-tap-highlight-color:transparent}
+.lively .case::before{
+  content:"";position:absolute;z-index:-1;inset:0 calc(-1 * clamp(14px,2vw,28px));
+  background:#2d4c49;border-radius:3px;box-shadow:0 26px 40px -26px rgb(5 17 16 / .85);
+  opacity:0;transition:opacity .4s ease
+}
+@media(hover:hover) and (pointer:fine){
+  .lively .case{transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .4s ease}
+  /* 浮いた分だけ下に当たり判定を残し、縁でちらつかないようにする */
+  .lively .case::after{content:"";position:absolute;inset:0 0 -8px}
+  .lively .case:is(:hover,:focus-visible){transform:translate3d(0,-6px,0);border-top-color:transparent}
+  .lively .case:is(:hover,:focus-visible)::before{opacity:1}
+}
+@media(hover:none){
+  .lively .case{transition:transform .25s ease}
+  .lively .case:active{transform:scale(.985)}
+  .lively .case:active::before{opacity:1;transition-duration:.08s}
+}
+
+/* 4. ボタン。PC ではカーソルに少し寄り、指で押すとわずかに沈む */
+.lively :is(.action,.nav-cta,#contact .u-btn,[aria-labelledby=cta-h] .u-btn){
+  transition:transform .55s cubic-bezier(.2,.9,.25,1),color .25s,background-color .25s,opacity .18s;
+  -webkit-tap-highlight-color:transparent
+}
+.lively :is(.action,.nav-cta,#contact .u-btn,[aria-labelledby=cta-h] .u-btn).pulled{
+  transform:translate3d(var(--px,0),var(--py,0),0);transition-duration:.18s,.25s,.25s,.18s
+}
+.lively :is(.action,.nav-cta,#contact .u-btn,[aria-labelledby=cta-h] .u-btn):active{transform:translate3d(var(--px,0),var(--py,0),0) scale(.965);transition-duration:.1s,.25s,.25s,.18s}
+
+/* 5. 狭い画面のメニュー。右から引き出す */
+@media(max-width:1000px){
+  html.lively .site-header .nav-panel{
+    display:flex;flex-direction:column;justify-content:flex-start;box-sizing:border-box;
+    position:fixed;z-index:2;inset:var(--bar,64px) 0 0 auto;width:min(80vw,380px);max-height:none;
+    padding:12px clamp(24px,7vw,36px) max(24px,env(safe-area-inset-bottom));
+    background:var(--paper)!important;color:var(--ink)!important;border:0;box-shadow:none;
+    overflow-y:auto;overscroll-behavior:contain;
+    visibility:hidden;clip-path:inset(0 0 0 100%);
+    transition:clip-path .42s cubic-bezier(.5,0,.3,1),visibility 0s .42s
+  }
+  html.lively .site-header .nav-panel[data-open=true]{
+    visibility:visible;clip-path:inset(0);
+    transition:clip-path .55s cubic-bezier(.16,.84,.28,1),visibility 0s
+  }
+  html.lively .site-header .nav-panel a{
+    flex:none;min-height:68px;padding:8px 0;border-bottom:var(--fine);
+    font:500 20px/1.5 var(--serif);letter-spacing:0;
+    opacity:0;transform:translate3d(32px,0,0);transition:opacity .2s,transform .42s
+  }
+  html.lively .site-header .nav-panel[data-open=true] a{
+    opacity:1;transform:none;
+    transition:opacity .5s ease calc(.1s + var(--n,0) * .05s),transform .7s cubic-bezier(.16,.84,.28,1) calc(.06s + var(--n,0) * .05s)
+  }
+  /* 後ろの本文を暗くする面。触ると閉じる */
+  html.lively .site-header::after{
+    content:"";position:fixed;z-index:1;inset:var(--bar,64px) 0 0;background:rgb(20 13 9 / .58);
+    opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s .4s
+  }
+  html.lively .site-header[data-drawer=open]::after{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s}
+  .lively .nav-toggle-icon::before,.lively .nav-toggle-icon::after{transition:transform .32s cubic-bezier(.3,.7,.3,1)}
+}
+
+@media print{
+  .lively .rise{opacity:1!important;transform:none!important}
+  .lively .write{-webkit-mask:none!important;mask:none!important}
+}
