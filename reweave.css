@@ -417,6 +417,7 @@ html:root{
     #experience .case{display:flex;flex-direction:column;gap:12px;padding:28px 0}
     .case .case-meta{order:-2;padding:0}
     .case .work-question{order:-1;font-size:clamp(17px,5.55vw,23px)}
+    #experience .case h3{align-self:start}
     .case .scope{align-self:start}
     #founder{grid-template-columns:38% 1fr;gap:24px;align-items:center}
     #founder img{grid-row:1}
